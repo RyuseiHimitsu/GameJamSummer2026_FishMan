@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,8 @@ public class HitPoints : MonoBehaviour
     
     [Header("UIElements")]
     public Slider HealthSlider;
+
+    public GameObject LosePanel;
 
     void Start()
     {
@@ -27,6 +30,11 @@ public class HitPoints : MonoBehaviour
         if (HealthSlider != null)
         {
             UpdateUI();
+            AudioManager.instance.PlayerHitSoundPlay();
+        }
+        else
+        {
+            AudioManager.instance.EnemyHitSoundPlay();
         }
 
         if (currentHitPoints <= 0)
@@ -35,12 +43,44 @@ public class HitPoints : MonoBehaviour
             {
                 Destroy(gameObject);
             }
+
+            if (gameObject.CompareTag("Player"))
+            {
+                LosePanel.SetActive(true);
+            }
         }
     }
 
     public void UpdateUI()
     {
         HealthSlider.value = currentHitPoints;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        //if script on player
+        if (gameObject.CompareTag("Player"))
+        {
+            if (collision.gameObject.CompareTag("DoesDamage") || collision.gameObject.CompareTag("Enemy"))
+            {
+                if (!SwitchManager.instance.playerHasLegs)
+                {
+                    TakeDamage(1);
+                }
+            }
+        }
+
+        //if script on enemy
+        if (gameObject.CompareTag("Enemy"))
+        {
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                if (SwitchManager.instance.playerHasLegs)
+                {
+                    TakeDamage(1);
+                }
+            }
+        }
     }
 
 }

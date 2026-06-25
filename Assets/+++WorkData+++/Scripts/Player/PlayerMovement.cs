@@ -61,18 +61,15 @@ public class PlayerMovement : MonoBehaviour
         MoveInput = context.ReadValue<Vector2>().x;
         if (MoveInput < -0.0001)
         {
-            //animator.SetBool("FacingLeft", true);
-            //animator.SetBool("FacingRight", false);
+            rb.gameObject.GetComponent<SpriteRenderer>().flipX = true;
         }
         if (MoveInput > 0.0001)
         {
-            //animator.SetBool("FacingLeft", false);
-            //animator.SetBool("FacingRight", true);
+            rb.gameObject.GetComponent<SpriteRenderer>().flipX = false;
         }
         if (MoveInput == 0)
         {
-            //animator.SetBool("FacingRight", false);
-            //animator.SetBool("FacingLeft", false);
+            
         }
     }
 

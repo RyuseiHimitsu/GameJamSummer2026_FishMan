@@ -40,7 +40,7 @@ public class MovingEnemy : MonoBehaviour
     {
         if (collision.collider.CompareTag("Player") && transform.position.y < collision.transform.position.y)
         {
-            collision.transform.SetParent(transform);
+            //collision.transform.SetParent(transform);
         }
     }
 
@@ -48,7 +48,7 @@ public class MovingEnemy : MonoBehaviour
     {
         if (collision.collider.CompareTag("Player"))
         {
-            collision.transform.SetParent(null);
+            //collision.transform.SetParent(null);
         }
     }
     private void Flip()
